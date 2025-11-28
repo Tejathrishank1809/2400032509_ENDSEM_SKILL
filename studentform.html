@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi‑Step Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+      background: linear-gradient(120deg, #e0f3ff, #f8e8ff);
+    }
+    .container {
+      background: #ffffffcc;
+      padding: 20px;
+      width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .step { display: none; }
+    .step.active { display: block; }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .next { background: #6A5ACD; color: white; }
+    .back { background: #FF7F50; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Registration</h2>
+
+  <!-- Step 1 -->
+  <div class="step active" id="step1">
+    <label>Name:</label><br />
+    <input type="text" id="name" /><br /><br />
+
+    <button class="next" onclick="goToStep(2)">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" id="step2">
+    <label>Email:</label><br />
+    <input type="email" id="email" /><br /><br />
+
+    <button class="back" onclick="goToStep(1)">Back</button>
+    <button class="next" onclick="goToStep(3)">Next</button>
+  </div>
+
+  <!-- Step 3 Summary -->
+  <div class="step" id="step3">
+    <h3>Summary</h3>
+    <p><strong>Name:</strong> <span id="summaryName"></span></p>
+    <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+
+    <button class="back" onclick="goToStep(2)">Back</button>
+  </div>
+</div>
+
+<script>
+  function goToStep(step) {
+    // Hide all
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+
+    // Update summary before showing Step 3
+    if (step === 3) {
+      document.getElementById('summaryName').textContent = document.getElementById('name').value;
+      document.getElementById('summaryEmail').textContent = document.getElementById('email').value;
+    }
+
+    // Show the selected step
+    document.getElementById('step' + step).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
